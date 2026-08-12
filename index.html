@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>喜欢周冉</title>
+    <meta
+      name="description"
+      content="一个温柔浪漫的告白网页，专属于我喜欢的周冉。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="starfield"></canvas>
+
+    <header class="topbar">
+      <div class="brand">ZR</div>
+      <nav class="nav">
+        <a href="#about">关于她</a>
+        <a href="#reasons">喜欢的理由</a>
+        <a href="#story">故事</a>
+        <a href="#moments">瞬间</a>
+        <a href="#letter">告白</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">for the one I adore</p>
+          <h1>
+            喜欢<br />
+            <span>周冉</span>
+          </h1>
+          <p class="subtitle">
+            你是我一直想靠近的那束光，温柔、坚定，又让我相信世界真的很美。
+          </p>
+          <div class="actions">
+            <a href="#letter" class="button primary">读一封告白</a>
+            <button class="button secondary" id="showSecret">打开小惊喜</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="周冉的专属卡片">
+          <div class="visual-card glow-card">
+            <p class="card-tag">my favorite person</p>
+            <h2>周冉</h2>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="heart-prompt" id="heartPrompt">点击爱心，听一首小秘密</div>
+            <button class="heart-core" id="loveHeart" type="button" aria-label="点击播放 My Love">❤</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-shell intro">
+        <div class="section-heading">
+          <p class="eyebrow">关于她</p>
+          <h3>有些人出现，像是把天色都照亮了一点点。</h3>
+        </div>
+        <div class="about-grid">
+          <div class="glass-panel">
+            <p>
+              每次想起你，心里的波动都比想象中更温柔。你不需要多张扬，就已经让人心动。
+              你有那种安静的力量，像一场不急不躁的春风，悄悄落进心底。
+            </p>
+          </div>
+          <div class="glass-panel accent">
+            <p>
+              想陪你看日落，想听你讲那些细碎的故事，想在你难过的时候陪你坐着安静地待一会儿。
+              那种喜欢，真诚且稳稳的。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reasons" class="section-shell reasons">
+        <div class="section-heading">
+          <p class="eyebrow">喜欢的理由</p>
+          <h3>这不是随便一句喜欢，而是越来越深的心意。</h3>
+        </div>
+
+        <div class="cards">
+          <article class="info-card">
+            <span class="icon">✦</span>
+            <h4>温柔</h4>
+            <p>她总能用最轻柔的方式，让人突然安心，像是被世界温柔地对待。</p>
+          </article>
+          <article class="info-card">
+            <span class="icon">★</span>
+            <h4>聪明</h4>
+            <p>每一次对话都像在看一片清澈的星空，思考，敏感，又有自己的光。</p>
+          </article>
+          <article class="info-card">
+            <span class="icon">❤</span>
+            <h4>独特</h4>
+            <p>她不靠喧闹博取关注，却靠自己独有的气质令人无法忽视。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="story" class="section-shell story">
+        <div class="section-heading">
+          <p class="eyebrow">我们的故事</p>
+          <h3>从认识到喜欢，像一场一页页被悄悄写下的心事。</h3>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="time">初见</span>
+            <p>第一次遇见你时，我就意识到，你不是普通的风景，而是会让我心跳加速的那种人。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">熟悉</span>
+            <p>后来我们越来越熟悉，你的一句话、一瞬间，都像被刻进了我心里的一小块光。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">喜欢</span>
+            <p>我开始明白，喜欢一个人，不只是心动，而是想一直留在她的身边，陪她一起经历生活。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="moments" class="section-shell gallery">
+        <div class="section-heading">
+          <p class="eyebrow">我们的瞬间</p>
+          <h3>我想把我喜欢你的心事，藏进每一张照片和每一段记忆里。</h3>
+        </div>
+
+        <div class="media-section">
+          <div class="media-heading">
+            <span class="eyebrow">照片</span>
+          </div>
+          <div id="photoGrid" class="media-grid photo-grid" aria-live="polite"></div>
+        </div>
+
+        <div class="media-section">
+          <div class="media-heading">
+            <span class="eyebrow">视频</span>
+          </div>
+          <div id="videoGrid" class="media-grid video-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="letter" class="section-shell letter-wrap">
+        <div class="letter-box">
+          <p class="eyebrow">给元元的话</p>
+          <h3>我想对你说：</h3>
+          <p>
+            元元，你好呀。<br /><br />
+            我一直以来都很喜欢你，不是因为你多完美，而是因为你有一种很特别的温柔，
+            会让人不知不觉地想靠近。你在我心里像一盏温暖的灯，明明不耀眼，却能让人安心地停下来，
+            想多看一眼，想多靠近一点。<br /><br />
+            我喜欢你，喜欢你那认真笑起来的样子，喜欢你安静时的神情，也喜欢你难过时需要人陪的模样。
+            这些东西都好珍贵，像是被光打过的日子，轻轻一碰就会心动。<br /><br />
+            如果可以，我想陪你走过更多清晨和晚霞，陪你喝咖啡、看风景、听你讲那些你喜欢的事情，
+            也想在你难过的时候，默默陪在你身边，替你分担一点点重量。<br /><br />
+            我想把喜欢你这件事，写进每一天里，写进每一张照片里，写进每一段牵挂里，
+            让它不再只是心动，而是能慢慢成为我们共同的故事。<br /><br />
+            你在我这里，是最值得珍惜的那个人。<br /><br />
+            喜欢你，真的很喜欢你。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made with love for 周冉</p>
+    </footer>
+
+    <div id="secretModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card">
+        <p class="eyebrow">一句小秘密</p>
+        <h4>我一直都在偷偷喜欢你。</h4>
+        <p>有些喜欢，不说出口，也会在心里发光。</p>
+        <button id="closeSecret" class="button primary">知道了</button>
+      </div>
+    </div>
+
+    <div id="envelopeOverlay" class="envelope-overlay" aria-live="polite">
+      <div class="envelope-stage">
+        <div class="envelope-wrapper">
+          <div class="envelope-body">
+            <div class="envelope-flap"></div>
+            <div class="envelope-letter">
+              <p class="eyebrow">一封给元元的信</p>
+              <h4>张梓琪想对元元说</h4>
+              <p>
+                元元，真的很喜欢你。你有一种特别的温柔，像一阵很轻很暖的风，
+                会悄悄走进人的心里。你不需要说太多，也已经让人想靠近、想陪伴。
+                希望你知道，你真的很好，也值得被认真对待。<br /><br />
+                你是我觉得特别特别好的那个人，愿你一直被爱着，笑得也很开心。
+              </p>
+              <button id="openEnvelope" class="button primary" type="button">确认并进入</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="loveAudio" preload="auto" playsinline></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
